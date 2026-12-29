@@ -1,9 +1,9 @@
 {
-  "title": "The Nisnevich conjecture in types E6, E7 and E8 on ramified regular local fourfolds",
+  "title": "Generically trivial torsors for split simply connected groups of types E6, E7 and E8 on principal opens of regular local fourfolds",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-29",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "access_right": "open",
   "license": "cc-by-4.0",
   "creators": [
@@ -32,7 +32,7 @@
       "scheme": "url"
     },
     {
-      "identifier": "10.5281/zenodo.25732810",
+      "identifier": "10.5281/zenodo.25735172",
       "relation": "cites",
       "scheme": "doi"
     }

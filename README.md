@@ -1,9 +1,11 @@
-# The Nisnevich conjecture in types E6, E7 and E8 on ramified regular local fourfolds
+# Generically trivial torsors for split simply connected groups of types E6, E7 and E8 on principal opens of regular local fourfolds
 
 **Qian Peng and Peiwei Wu** · December 29, 2026  
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 [Read the paper](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Citation](CITATION.cff)
+
+[Original release under the earlier title](https://doi.org/10.5281/zenodo.25735168)
 
 ## Result
 
@@ -15,11 +17,13 @@ $$
 
 Thus a torsor admitting a section over $K$ admits one over $R[1/f]$. This includes a regular parameter $t$, arbitrary ramification in mixed characteristic and non-Henselian rings. The assertion concerns the neutral fibre. No extension of the torsor over $R$ is assumed.
 
-The [threefold paper](https://doi.org/10.5281/zenodo.25732810) treats an open of dimension at most two. In dimension three a reflexive module can fail to be locally free at a closed point. The present proof works independently of the threefold result. It leaves one position of a flag undetermined at height two and two adjacent positions at height three. The choices then take place in ranks three and four, respectively.
+For a regular parameter, the theorem answers [Česnavičius’s formulation in §3.4.1](https://arxiv.org/pdf/2201.06424#page=23) for these groups in dimension four. It also implies [Nisnevich’s original Conjecture 1.3](https://courant.nyu.edu/~nisnevic/articles/yncr21.pdf#page=2), since a Zariski locally trivial torsor is generically trivial.
+
+The [threefold paper](https://doi.org/10.5281/zenodo.25735172) treats an open of dimension at most two. In dimension three a reflexive module can fail to be locally free at a closed point. The present proof works independently of the threefold result. It leaves one position of a flag undetermined at height two and two adjacent positions at height three. The choices then take place in ranks three and four, respectively.
 
 ## Guide to the proof
 
-- Theorem 1.2 and Section 3 reduce the problem to a partial flag with derived Levi $\mathrm{SL}_3$. Enlargement to $\mathrm{SL}_4$ permits cancellation in rank four.
+- Theorem 1.2 and Section 3 construct a partial flag with derived Levi $\mathrm{SL}_3$. A basis of an associated vector bundle need not respect the tensors defining the exceptional group. The proof uses rank-four cancellation after enlargement to $\mathrm{SL}_4$ and is independent of [Li’s freeness theorem for parameter opens](https://arxiv.org/abs/2610.13469).
 - Sections 4 and 5 connect flags over a punctured local scheme. Figure 1 shows both arcs of the Weyl fan in type $E_8$.
 - Section 6 uses an Artin–Rees estimate for a changing matrix to realize the local moves on the original scheme.
 - Section 7 gives a criterion for a single move and a ramified example requiring exactly three, four or five moves, depending on the type.

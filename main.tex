@@ -1,9 +1,9 @@
 \documentclass[11pt,letterpaper]{article}
-\usepackage[margin=1.17in,top=1.03in,bottom=1.08in,footskip=30pt]{geometry}
+\usepackage[margin=1.15in,top=1.03in,bottom=1.08in,footskip=30pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[unicode,hidelinks]{hyperref}
 \hypersetup{
-  pdftitle={The Nisnevich conjecture in types E6, E7 and E8 on ramified regular local fourfolds},
+  pdftitle={Generically trivial torsors for split simply connected groups of types E6, E7 and E8 on principal opens of regular local fourfolds},
   pdfauthor={Qian Peng and Peiwei Wu},
   pdfsubject={Generically trivial torsors on principal opens of regular local rings},
   pdfkeywords={Nisnevich conjecture, exceptional groups, mixed characteristic, partial flags}}
@@ -41,8 +41,9 @@
 \displaywidowpenalty=9000
 \raggedbottom
 
-\title{The Nisnevich conjecture in types \(E_6,E_7\) and \(E_8\)\\
-on ramified regular local fourfolds}
+\title{Generically trivial torsors for split simply connected\\
+groups of types \(E_6\), \(E_7\) and \(E_8\)\\
+on principal opens of regular local fourfolds}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}
 \qquad Peiwei Wu}
 \date{December 29, 2026}
@@ -50,25 +51,24 @@ on ramified regular local fourfolds}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let \(R\) be a four-dimensional Noetherian regular local ring and
-\(G\) a split simply connected group of type \(E_6\), \(E_7\) or \(E_8\).
-We prove that every generically trivial \(G\)-torsor over \(R[1/f]\)
-is trivial for every nonzero nonunit \(f\) of \(R\). This gives the
-Nisnevich conjecture for these groups and a regular parameter, including
-arbitrarily ramified mixed characteristic. We construct a partial flag
-by removing its indeterminacies first in height two and then in height
-three. A plane in the Weyl fan gives a sequence of changes of flag on
-a punctured local scheme. An Artin--Rees estimate allows us to realize
-the sequence over the original ring even though the linear system for
-each change depends on all the preceding choices.
+Let \(R\) be a four-dimensional Noetherian regular local ring and let
+\(G\) be a split simply connected group of type \(E_6\), \(E_7\) or \(E_8\).
+For every nonzero nonunit \(f\in R\), we prove that every generically
+trivial \(G\)-torsor over \(R[1/f]\) is trivial. For a regular parameter
+this proves the Nisnevich conjecture for these groups, including the
+case of arbitrarily ramified mixed characteristic. We reduce the torsor
+to a root \(\SL_3\) by extending a partial flag first in height two
+and then in height three. A plane section of the Weyl fan connects
+flags on punctured local schemes. An Artin--Rees estimate lets us
+realize these changes over the original ring despite the varying
+linear systems. Passing to \(\SL_4\) permits cancellation in rank four.
 \end{abstract}
 
 \section{Introduction}
 
 Let \((R,\mm)\) be a regular local ring with fraction field \(K\).
-For a regular parameter \(t\in\mm\dd\mm^2\), the split case of
-Nisnevich's conjecture asks whether a torsor on \(\Spec R[1/t]\)
-which has a section over \(K\) has a section on the whole open.
+For a regular parameter \(t\in\mm\dd\mm^2\), put \(U=\Spec R[1/t]\).
+When does a torsor on \(U\) with a section over \(K\) admit a global section?
 The torsor need not be given over the missing divisor. Even sections
 over all local rings of the open would leave a gluing problem.
 
@@ -92,23 +92,49 @@ Here the kernel is the fibre over the trivial class. We make no
 assertion about the other fibres. Allowing arbitrary \(f\) permits
 singular and reducible divisors.
 
-\subsection{The change in dimension}
-For the formulation of the conjecture see Nisnevich
-\cite[Conjecture~1.3]{Nis} and \v Cesnavi\v cius
-\cite[Conjecture~3.4.1]{Survey}, \cite[Conjecture~1.2]{Divisor}.
-The isotropy condition holds for our groups. For a regular parameter,
-Fedorov \cite[Theorem~A]{Fedorov} treats the case of a ring containing an infinite
-field. In the split case \cite[Theorem~1.3]{Divisor} gives the result
-when \(R\) contains a field, and also when \(R\) is geometrically
-regular over a Dedekind subring containing \(t\). For a semilocal
-ring of an irreducible smooth affine scheme over a semilocal
-Pr\"ufer domain, Guo and Liu \cite[Theorem~7.1(ii)]{GuoLiu} allow
-any nonzero element of the base domain for our split groups.
-In \thm{main} the element may be chosen in the local ring itself.
-Liu \cite[Theorems~1.12 and~1.13]{Liu} treats smooth divisors over a
-Dedekind base and, in the local mixed characteristic setting, the
-case in which \(p,t\) form part of a regular system of parameters.
-The latter hypothesis excludes \(p\in\mm^2\).
+\subsection{The parameter case and the change in dimension}
+Nisnevich \cite[Conjecture~1.3]{Nis} asked whether every Zariski
+locally trivial \(G\)-torsor on \(U\) is trivial, that is, whether
+\(H^1_{\mathrm{Zar}}(U,G)=\{1\}\). For totally isotropic reductive groups,
+\v Cesnavi\v cius \cite[\S\,3.4.1]{Survey} asks whether generic
+triviality suffices. Our groups are split and hence totally isotropic.
+For \(f=t\), \thm{main} answers this question affirmatively for these
+groups in dimension four. It also gives Nisnevich's original conclusion
+without invoking Grothendieck--Serre, since every nonempty open of
+\(U\) contains the generic point. For the semilocal formulation see
+\cite[Conjecture~1.2]{Divisor}.
+
+For a regular parameter, Fedorov \cite[Theorem~A]{Fedorov} treats
+rings containing an infinite field. For our groups,
+\v Cesnavi\v cius \cite[Theorem~1.3]{Divisor} covers rings containing
+a field and rings geometrically regular over a Dedekind subring
+containing \(t\). For a semilocal ring of an irreducible smooth affine
+scheme over a semilocal Pr\"ufer domain, Guo and Liu
+\cite[Theorem~7.1(ii)]{GuoLiu} allow inversion of any nonzero
+element of the base domain for our split groups. In \thm{main}
+the element may be chosen in the local ring itself.
+
+Let \(X\) be affine and smooth over a semilocal Dedekind ring and
+let \(D\subset X\) be a divisor smooth over the same base. For our
+groups, Liu \cite[Theorem~1.12]{Liu} proves that a generically trivial
+torsor on \(X\dd D\) is Zariski semilocally trivial on \(X\). Thus
+every finite subset of \(X\) lies in an affine open \(V\) such that
+the torsor is trivial on \(V\dd D\). In the local mixed characteristic
+case, Liu \cite[Theorem~1.13]{Liu} treats the parameter open when
+\(p,t\) form part of a regular system of parameters. This excludes
+\(p\in\mm^2\).
+
+Suppose \(R\) has mixed characteristic and dimension four. For
+\(A=R[1/t]\), Li
+\cite[Theorem~1.1]{Li} proves that every finite projective
+\(A\)-module is free and that \(\mathrm{Sp}_4(A)\) acts transitively
+on unimodular columns of length four. A frame of a vector bundle
+associated to a \(G\)-torsor need not respect the tensors defining
+\(G\). Freeness alone thus leaves open how to reduce the torsor
+to a root \(\SL_3\). We construct this reduction by extending a
+partial flag. After enlarging \(\SL_3\) to \(\SL_4\), we need only
+Bass cancellation in rank four, which applies to every \(R[1/f]\)
+in \thm{main}.
 
 Our threefold theorem \cite[Theorem~1]{Three} concerns an open of
 dimension at most two. On a regular surface a reflexive module is
@@ -1208,8 +1234,12 @@ the Pl\"ucker calculation. The general geometric, approximation
 and cohomological arguments above are independent of these finite
 tests.
 
+\begingroup
+\hyphenpenalty=10000
 \section*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+\par
+\endgroup
 
 \begin{thebibliography}{99}
 \small
@@ -1239,7 +1269,7 @@ under reductive group schemes}, Ann. Sci. \'Ec. Norm. Sup\'er. (4)
 
 \bibitem{GuoLiu}
 N.~Guo and F.~Liu, \emph{Grothendieck--Serre for constant reductive
-group schemes}, preprint (2023).
+group schemes}, to appear in Advances in Mathematics.
 \href{https://arxiv.org/abs/2301.12460}{arXiv:2301.12460}.
 
 \bibitem{Hartshorne}
@@ -1255,6 +1285,10 @@ University Press, Cambridge, 1990.
 J.~C. Jantzen, \emph{Representations of Algebraic Groups}, 2nd ed.,
 Math. Surveys Monogr. \textbf{107}, Amer. Math. Soc., Providence, 2003.
 
+\bibitem{Li}
+Y.~Li, \emph{Quillen's local parameter conjecture in dimension four},
+preprint (2026). \href{https://arxiv.org/abs/2610.13469}{arXiv:2610.13469}.
+
 \bibitem{Liu}
 F.~Liu, \emph{The unramified Grothendieck--Serre conjecture},
 preprint (2026). \href{https://arxiv.org/abs/2609.20015}{arXiv:2609.20015}.
@@ -1265,14 +1299,14 @@ Cambridge Studies in Advanced Mathematics \textbf{8}, Cambridge
 University Press, Cambridge, 1986.
 
 \bibitem{Nis}
-Y.~A. Nisnevich, \emph{Rationally trivial principal homogeneous spaces,
+Y.~A. Nisnevich, \href{https://courant.nyu.edu/~nisnevic/articles/yncr21.pdf}{\emph{Rationally trivial principal homogeneous spaces,
 purity and arithmetic of reductive group schemes over extensions of
-two-dimensional regular local rings}, C. R. Acad. Sci. Paris
+two-dimensional regular local rings}}, C. R. Acad. Sci. Paris
 S\'er. I Math. \textbf{309} (1989), no.~10, 651--655.
 
 \bibitem{Three}
 Q.~Peng and P.~Wu, \emph{The Nisnevich conjecture in types
 \(E_6,E_7\) and \(E_8\) on ramified regular local threefolds},
-preprint (2026). \doi{10.5281/zenodo.25732810}.
+preprint (2026). \doi{10.5281/zenodo.25735172}.
 \end{thebibliography}
 \end{document}

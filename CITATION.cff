@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "Please cite the article below when using the manuscript or its accompanying computations."
 type: dataset
-title: "The Nisnevich conjecture in types E6, E7 and E8 on ramified regular local fourfolds"
-version: "1.0.0"
+title: "Generically trivial torsors for split simply connected groups of types E6, E7 and E8 on principal opens of regular local fourfolds"
+version: "1.0.1"
 date-released: "2026-12-29"
 license: CC-BY-4.0
 repository-code: "https://github.com/zxcipo753/nisnevich-conjecture-parameter-open-ramified-fourfolds-exceptional-groups"
@@ -16,7 +16,9 @@ authors:
     orcid: "https://orcid.org/0009-0008-3096-1669"
 preferred-citation:
   type: article
-  title: "The Nisnevich conjecture in types E6, E7 and E8 on ramified regular local fourfolds"
+  title: "Generically trivial torsors for split simply connected groups of types E6, E7 and E8 on principal opens of regular local fourfolds"
+  version: "1.0.1"
+  date-published: "2026-12-29"
   authors:
     - family-names: Peng
       given-names: Qian
