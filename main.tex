@@ -1,0 +1,1278 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.17in,top=1.03in,bottom=1.08in,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The Nisnevich conjecture in types E6, E7 and E8 on ramified regular local fourfolds},
+  pdfauthor={Qian Peng and Peiwei Wu},
+  pdfsubject={Generically trivial torsors on principal opens of regular local rings},
+  pdfkeywords={Nisnevich conjecture, exceptional groups, mixed characteristic, partial flags}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\htp}{\operatorname{ht}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Bad}{\operatorname{Bad}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\AAf}{\mathbb A}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\dd}{\setminus}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\lem}[1]{Lemma~\ref{#1}}
+\newcommand{\prop}[1]{Proposition~\ref{#1}}
+\newcommand{\thm}[1]{Theorem~\ref{#1}}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt plus 0.8pt}
+\allowdisplaybreaks[1]
+\setcounter{tocdepth}{2}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=9000
+\raggedbottom
+
+\title{The Nisnevich conjecture in types \(E_6,E_7\) and \(E_8\)\\
+on ramified regular local fourfolds}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}
+\qquad Peiwei Wu}
+\date{December 29, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(R\) be a four-dimensional Noetherian regular local ring and
+\(G\) a split simply connected group of type \(E_6\), \(E_7\) or \(E_8\).
+We prove that every generically trivial \(G\)-torsor over \(R[1/f]\)
+is trivial for every nonzero nonunit \(f\) of \(R\). This gives the
+Nisnevich conjecture for these groups and a regular parameter, including
+arbitrarily ramified mixed characteristic. We construct a partial flag
+by removing its indeterminacies first in height two and then in height
+three. A plane in the Weyl fan gives a sequence of changes of flag on
+a punctured local scheme. An Artin--Rees estimate allows us to realize
+the sequence over the original ring even though the linear system for
+each change depends on all the preceding choices.
+\end{abstract}
+
+\section{Introduction}
+
+Let \((R,\mm)\) be a regular local ring with fraction field \(K\).
+For a regular parameter \(t\in\mm\dd\mm^2\), the split case of
+Nisnevich's conjecture asks whether a torsor on \(\Spec R[1/t]\)
+which has a section over \(K\) has a section on the whole open.
+The torsor need not be given over the missing divisor. Even sections
+over all local rings of the open would leave a gluing problem.
+
+We use right fppf torsors and write \(H^1\) for their pointed set of
+isomorphism classes. Throughout, \(G\) is the split simply connected
+group of type \(E_n\), with \(n\in\{6,7,8\}\), over the indicated base.
+
+\begin{theorem}[Principal opens of a fourfold]\label{main}
+Let \(R\) be a Noetherian regular local ring of dimension four.
+For every \(0\ne f\in\mm\),
+\[
+ \ker\!\left(H^1(R[1/f],G)\longrightarrow H^1(K,G)\right)=\{1\}.
+\]
+In particular this holds for \(f=t\) a regular parameter. In mixed
+characteristic \((0,p)\) it includes \(p\in\mm^2\) for every prime \(p\)
+and arbitrary residue field. No excellence or Henselian hypothesis is
+required.
+\end{theorem}
+
+Here the kernel is the fibre over the trivial class. We make no
+assertion about the other fibres. Allowing arbitrary \(f\) permits
+singular and reducible divisors.
+
+\subsection{The change in dimension}
+For the formulation of the conjecture see Nisnevich
+\cite[Conjecture~1.3]{Nis} and \v Cesnavi\v cius
+\cite[Conjecture~3.4.1]{Survey}, \cite[Conjecture~1.2]{Divisor}.
+The isotropy condition holds for our groups. For a regular parameter,
+Fedorov \cite[Theorem~A]{Fedorov} treats the case of a ring containing an infinite
+field. In the split case \cite[Theorem~1.3]{Divisor} gives the result
+when \(R\) contains a field, and also when \(R\) is geometrically
+regular over a Dedekind subring containing \(t\). For a semilocal
+ring of an irreducible smooth affine scheme over a semilocal
+Pr\"ufer domain, Guo and Liu \cite[Theorem~7.1(ii)]{GuoLiu} allow
+any nonzero element of the base domain for our split groups.
+In \thm{main} the element may be chosen in the local ring itself.
+Liu \cite[Theorems~1.12 and~1.13]{Liu} treats smooth divisors over a
+Dedekind base and, in the local mixed characteristic setting, the
+case in which \(p,t\) form part of a regular system of parameters.
+The latter hypothesis excludes \(p\in\mm^2\).
+
+Our threefold theorem \cite[Theorem~1]{Three} concerns an open of
+dimension at most two. On a regular surface a reflexive module is
+locally free. This permits a descent on the multiplicities of a
+codimension-two cycle attached to a rational full flag. On the open
+of a fourfold the reflexive module can be singular at height three
+\cite[Theorem~4]{Three}. The regular-curve criterion of
+\cite[Theorem~9]{Three} gives, for instance, a section when a single
+flag has a defect cycle consisting of one regular curve with
+multiplicity one. \thm{main} requires no hypothesis
+on the cycle of any flag. Its proof is independent of \cite{Three}.
+
+The elementary example behind the change of method is the kernel
+of a row \((x,y,z)\) of regular parameters in dimension three. It is a
+rank-two bundle off the closed point. Its reflexive extension there
+needs three generators, by the Koszul resolution. Trying to frame
+this bundle can therefore fail even when the original torsor is
+trivial. Section~\ref{examples} realizes this example in all three
+exceptional flag varieties.
+
+We leave a consecutive block of positions unspecified in the flag.
+In height \(c\) the block has \(c-1\) positions. Allowing one adjacent
+position to change makes the next choice a line in a bundle of rank
+\(c+1\). In particular we choose in rank four at height three.
+The zero section then has codimension high enough to avoid every
+point already treated. We can allow new height-three defects while
+treating height two. Only after this first stage do we discard a
+second position and begin the height-three argument.
+
+\subsection{An affine reduction theorem}
+On \(X=\Spec A\) we use an infinite
+subset \(\Lambda\subset A\) such that
+\begin{equation}\label{scalars}
+       \lambda-\mu\in A^\times
+       \qquad(\lambda,\mu\in\Lambda,\ \lambda\ne\mu).
+\end{equation}
+Thus distinct scalars remain distinct at every point. For
+\(A=R[1/f]\), the powers of \(f\) have this property since
+\(1-f^k\in R^\times\) for \(k>0\). In particular the residue field of
+\(R\) itself may be finite.
+
+\begin{theorem}[Reduction to an edge]\label{affine}
+Let \(X=\Spec A\) be regular, integral and Noetherian of dimension
+at most three. Suppose \(\Pic(X)=0\) and \eqref{scalars} holds.
+Every generically trivial \(G\)-torsor on \(X\) is induced by the
+oriented frame torsor of a rank-three projective module along a root
+\(\SL_3\subset G\) attached to an edge of the Dynkin diagram.
+If every oriented rank-four projective module over \(A\) is free,
+the \(G\)-torsor is trivial.
+\end{theorem}
+
+An orientation is a trivialization of the determinant. The edge in
+\thm{affine} may depend on the torsor. Enlarging it by a single
+node is what permits cancellation in rank four.
+
+\begin{corollary}\label{loc}
+Let \(R\) be a Noetherian regular local ring and \(\Sigma\) a
+multiplicative subset containing a nonunit but not zero. If
+\(\dim\Sigma^{-1}R\leq3\), then every generically trivial \(G\)-torsor
+over \(\Sigma^{-1}R\) is trivial. The same conclusion holds over a
+regular local ring of dimension at most three with infinite residue
+field.
+\end{corollary}
+
+Section~\ref{assembly} reduces the theorems to connecting flags on
+a punctured local scheme (Sections~\ref{classical} and~\ref{exceptional})
+and realizing those changes on \(X\) (Section~\ref{approx}).
+
+\section{Partial flags and their coordinates}\label{flags}
+
+\subsection{Marks and moves}
+Number the diagram \(\Delta\) by the chain \(1,2,\ldots,n-1\) with
+one extra edge from \(0\) to \(3\). Thus \(0\) is the tip of the
+short arm. For \(D\subseteq\Delta\) let \(P_D\) be the standard
+parabolic containing the positive Borel whose Levi diagram is \(D\).
+A section of \(\QQ/P_D\) for a \(G\)-torsor \(\QQ\) is a flag with
+marks \(\Delta\dd D\). Its projections to the single marks are called
+its vertices. The type of a vertex is its label in the standard
+chamber. Incidence means occurrence in one flag.
+
+The \emph{residue} of a flag is the space of its refinements. For
+the standard flag this is the flag space of the Levi of \(P_D\).
+In general we twist by the Levi torsor of the reduction. The
+unipotent radical acts trivially on the refinements. We use the
+split structure theory of \cite[Exp.~XXII, XXIII, XXVI]{SGA}.
+In particular the simple coroots form a basis of the cocharacter
+lattice. The derived Levi is simply connected and the quotient by
+it is a split torus. On a scheme with trivial Picard group we can
+trivialize the quotient torsor and reduce to the product of the
+simply connected factors. Consequently a type \(A\) residue is
+described by an actual vector bundle, and a type \(D\) residue by
+a quadratic bundle with spin structure. These bundles can be
+nontrivial. This use of the torus quotient is valid also on the
+nonaffine opens below.
+
+Fix \(c=2\) or \(3\) and put \(b=c-1\). A \emph{state} is a flag
+whose unmarked set \(B\) is a path on \(b\) nodes, allowing a
+single node. For a \emph{move}, choose a path \(D\supset B\) on \(b+1\) nodes and project to the
+marks outside \(D\). Then insert a mark at either endpoint \(j\)
+of \(D\), leaving \(B'=D\dd\{j\}\) unmarked. One may replace a mark at its old position.
+
+The residue of the projection has type \(A_{b+1}\), so the inserted
+vertex is a line or a hyperplane in rank \(b+2=c+1\). For example,
+when \(b=2\) we can replace a line in a four-dimensional space by
+\emph{any} hyperplane. Only the outside projection is fixed.
+A move in a residue gives an ambient move by retaining all the
+outside marks.
+
+\subsection{Fixed ambient bundles}
+To compare two moves we need coordinates which remain the same
+when the retained flag changes. Let \(V_j\) be the twist by \(\QQ\)
+of the integral Weyl module of fundamental highest weight
+\(\omega_j\). We use the convention that \(\PP(V)\) parametrizes
+line subbundles with locally free quotient.
+
+\begin{lemma}\label{embedding}
+For any set \(J\) of marks the fundamental highest lines give a
+closed immersion
+\[
+   \QQ/P_{\Delta\dd J}\ \longrightarrow\
+                    \prod_{j\in J}\PP(V_j).
+\]
+If \(J=\Delta\dd D\) for a move and \(j\) is an endpoint of \(D\),
+the possible new \(j\)-lines over the retained flag scheme form
+\(\PP(W_j)\), where \(W_j\subset V_j\) is a subbundle of rank \(c+1\)
+on that scheme. We suppress pullbacks of bundles in the notation.
+\end{lemma}
+
+\begin{proof}
+Work first in the split model. We recall the integral argument to
+keep track of small residue characteristics. We use the highest
+weight construction of \cite[Part~II]{Jantzen}. On geometric points
+Bruhat decomposition gives the prescribed stabilizer of each
+highest line. For the tangent map let \(v_j\) be a highest generator
+and \(\beta\) a positive root containing \(\alpha_j\) in its support.
+Normalize squared root lengths to two. If \(\beta\ne\alpha_j\), then
+\((\beta,\beta-\alpha_j)>0\). Hence some simple root occurring in
+\(\beta-\alpha_j\) pairs to \(1\) with \(\beta\), and subtracting it
+leaves a root still containing \(\alpha_j\). Continue to \(\alpha_j\).
+
+Apply the corresponding simple raising operators in order to
+\(f_\beta v_j\), where \(f_\beta\) is a negative root vector. They
+kill \(v_j\) and each intervening bracket has coefficient \(\pm1\)
+by the simply laced root strings. The result is \(\pm f_jv_j\),
+which \(e_j\) takes to \(\pm v_j\). Thus the direction survives
+in every characteristic. Different roots give different weights
+in a given factor. Every tangent direction outside the common
+parabolic is therefore detected. The morphism is proper, universally
+injective and unramified, hence a closed immersion.
+
+For the second assertion restrict to the derived Levi on \(D\).
+The highest line generates its standard module or its dual. Indeed
+the \(c+1\) weights along the path are extremal translates of
+\(\omega_j\), with primitive rank-one weight spaces and unit
+coefficients between consecutive spaces. Their sum is a direct
+summand of the underlying lattice. It is Levi stable, and the
+radical fixes it pointwise since it fixes \(v_j\) and is normalized
+by the Levi. The endpoint flag scheme of this type \(A\) group is
+the whole projective space of that summand. The associated bundle
+construction gives \(W_j\) over the retained flag scheme with
+locally free quotient. Both assertions descend by twisting.
+\end{proof}
+
+\subsection{The locus of extension}
+Work on \(X\) as in \thm{affine}. A rational flag is a flag over
+its function field. By properness it extends at every height-one
+point, hence on an open containing all those points. The extensions
+agree by separatedness. Removal of a closed subset of codimension
+at least two preserves \(\Pic\) on a regular integral scheme, by
+divisor theory. In particular each marked line has a generator on
+that open. Extend the generator uniquely to a section \(v_j\) of
+\(V_j\) on \(X\), using normality. We call this vector
+\emph{primitive}, since it generates a direct summand at every
+height-one point.
+
+\begin{lemma}\label{primitive}
+A rational flag extends at \(x\) if and only if every primitive
+marked vector has nonzero image in \(V_j\otimes\kappa(x)\).
+\end{lemma}
+\begin{proof}
+For an extending line compare a generator over \(\OO_{X,x}\)
+with \(v_j\). Their ratio and its inverse belong to every
+height-one localization, hence to the normal local ring itself.
+Conversely the vectors with nonzero images define lines on a
+neighbourhood of \(x\). They satisfy the closed flag conditions of
+\lem{embedding} by schematic density of the generic point.
+\end{proof}
+
+Write \(\Bad(q)\) for the closed complement of the extension locus
+of a rational flag \(q\). Under projection we simply omit vectors.
+In particular the primitive vectors of all retained marks can be
+kept unchanged throughout a move.
+
+\section{From local changes to a global reduction}\label{assembly}
+
+The two steps below separate the geometry of the split flag
+variety from the approximation of its sections. For the first
+step let \(S\) be a regular local ring of dimension \(c\in\{2,3\}\)
+with infinite residue field and put
+\[
+       Y=\Spec S\dd\{\mm_S\},\qquad b=c-1.
+\]
+Thus \(Y\) has dimension \(b\) and \(\Pic(Y)=0\), since \(S\) is
+factorial. A state on \(Y\) is called extendible if it is the
+restriction of a state over \(S\).
+
+\begin{proposition}[Local changes]\label{local}
+In the trivial \(G\)-torsor over \(S\), every state on \(Y\) with
+\(b\) unmarked nodes can be joined by a finite sequence of moves
+on \(Y\) to an extendible state.
+\end{proposition}
+
+For the second step return to \(X\) in \thm{affine}. Suppose a
+rational state \(q\) extends at every point of height less than \(c\).
+Let \(x\in\Bad(q)\) have height \(c\) and put \(T=\widehat{\OO}_{X,x}\).
+The punctured spectrum of \(T\) maps to proper generalizations of
+\(x\), since the closed fibre of completion is a single point.
+Thus \(q\) restricts to a state on this puncture.
+
+\begin{proposition}[Realization on the affine scheme]\label{global}
+Suppose a sequence of moves on the punctured spectrum of \(T\)
+takes \(q\) to a state extending over \(T\). There are rational
+moves on \(X\) with the same sequence of paths and inserted types
+such that every point of height at most \(c\) outside \(\Bad(q)\)
+remains in the extension locus at each step. The last state also
+extends at \(x\).
+\end{proposition}
+
+In particular the set of bad points of height \(c\) decreases
+strictly at the end of the sequence. Intermediate states may
+still fail to extend at \(x\). The example in Section~\ref{examples}
+shows why this allowance is necessary.
+
+\begin{lemma}\label{resfield}
+On a regular integral Noetherian scheme a generically trivial
+\(G\)-torsor has a point over every residue field and over every
+completed local ring.
+\end{lemma}
+\begin{proof}
+In the local ring at the point choose a regular system of parameters
+\(z_1,\ldots,z_d\). A generic section gives a point of the twisted
+full flag variety. Localize at \((z_1)\), a discrete valuation ring,
+and use properness to specialize the flag to the fraction field of
+the quotient by \(z_1\). Repetition on the successive regular
+quotients gives a full flag over the residue field. This is a
+reduction to the split Borel. Its torus torsor is trivial by
+Hilbert 90 and the unipotent radical has a filtration by additive
+groups, so the reduction is trivial over the field. Smoothness of
+the torsor now lifts the point over the complete local ring.
+\end{proof}
+
+\begin{proof}[Proof of \thm{affine} assuming Propositions~\ref{local}
+and~\ref{global}]
+Choose a full flag over the generic point and forget one mark.
+For \(c=2\) this gives a state which extends through height one.
+Every height-two point of its bad locus is the generic point of
+an irreducible component, so there are only finitely many. At each
+such point the completion is a regular local domain of dimension
+two, its residue field is infinite by \eqref{scalars}, and the
+torsor is trivial there by \lem{resfield}. Apply \prop{local}
+over the completion and then \prop{global}. Each application
+removes a point from that finite set and introduces none of
+height at most two. We obtain a state extending through height two.
+
+Forget a further mark adjacent to the unmarked node. This
+projection keeps every previously good point and makes the
+unmarked set an edge. Now take \(c=3\). All remaining bad points have
+height three and again there are finitely many. The same two
+propositions remove these points in turn. This second finite set
+is formed \emph{after} the first stage and the projection. No
+control of its size during the height-two argument is required.
+The resulting state is a flag on \(X\).
+
+Let \(P=L\ltimes U\) be the corresponding standard parabolic.
+A trivialization of the torus quotient of its Levi torsor reduces
+the latter to \([L,L]=\SL_3\). On the affine scheme \(X\) the given
+\(P\)-torsor is induced by its Levi torsor. Indeed the difference
+between the two lifts lies in \(H^1\) of the twist of \(U\) by the
+Levi torsor. Filter \(U\) by the sum of the coefficients at the
+marked roots. Commutators increase this degree and the successive
+quotients are vector groups with linear \(L\)-action. Their twists
+are vector bundles, whose first cohomology vanishes on \(X\).
+Induction on the filtration gives the assertion. The \(\SL_3\)-torsor
+is the oriented frame torsor of a projective module \(M\) of rank
+three.
+
+Each edge is an end subdiagram of a path of three nodes in
+\(\Delta\). Extension to this \(\SL_4\) adds a trivial line to \(M\)
+or to \(M^\vee\), according to orientation of the path. If the
+resulting rank-four module is free, rescale one basis vector to
+obtain the prescribed determinant. Extension of this frame torsor
+to \(G\) proves triviality.
+\end{proof}
+
+\begin{proof}[Proof of \thm{main} and Corollary~\ref{loc}]
+Write \(A=\Sigma^{-1}R\) as in the corollary. It is a factorial
+regular domain, so its Picard group vanishes. Powers of a nonunit
+in \(\Sigma\) give \eqref{scalars}. Every finite projective \(A\)-module
+is stably free. Indeed descend a finite presentation to \(R\) by
+clearing denominators. Resolve the resulting finite module by a
+finite free resolution over the regular local ring \(R\)
+\cite{Matsumura}. After localization this resolution splits
+successively from its projective right end, giving stable freeness.
+
+Bass stable range \cite[Chap.~V]{Bass} gives cancellation in rank
+four since \(\dim A\leq3\). Explicitly, a unimodular row of length
+at least five can be shortened by adding multiples of its last
+entry to the others. Once the first entries generate the unit ideal,
+elementary operations make the last entry one and the others zero.
+Applying this to the projection onto the last free summand of a
+stable trivialization removes the summands one at a time.
+Now apply \thm{affine}. For \(A=R[1/f]\) with \(\dim R=4\)
+the unique point of height four has been removed, so the dimension
+hypothesis holds. In the local assertion of the corollary use
+distinct residue representatives and freeness of finite projectives
+over local rings.
+\end{proof}
+
+\section{Avoidance and the classical residues}\label{classical}
+
+\subsection{Avoiding a locus up to a given height}
+We will choose a section on an open which may contain closed
+points of different heights. The following formulation keeps
+track of their heights in the ambient scheme.
+
+\begin{lemma}\label{avoid}
+Let \(U\) be open in a finite-dimensional regular integral
+Noetherian affine scheme with scalars as in \eqref{scalars}.
+Suppose \(Z\subseteq\AAf^m_U\) is closed of codimension at least
+\(h\) in every geometric fibre. Some tuple in \(\Lambda^m\)
+has inverse image of \(Z\) containing no point of \(U\) of height
+less than \(h\).
+\end{lemma}
+\begin{proof}
+The fibre bound descends from geometric fibres by invariance of
+dimension under field extension. Every point of \(Z\) has height
+at least \(h\) in the total space, by chains in its fibre. Intersect successively with
+the equations \(T_i=\lambda_i\). At each step exclude the value
+of \(T_i\) at the generic point of each remaining irreducible
+component. Each such point excludes at most one scalar by
+\eqref{scalars}. Every new component is properly contained in a
+previous one, so the lower bound on height rises by one.
+After \(m\) steps the point of the graph over \(x\) has height
+\(\htp(x)+m\) in the total space. Indeed after translation a
+regular system of parameters there consists of the parameters
+at \(x\) and the \(m\) variables. Hence \(\htp(x)\geq h\)
+at any remaining point.
+\end{proof}
+
+On the puncture \(Y\) of Section~\ref{assembly}, take lifts of
+distinct residue scalars in \(S\). A vector bundle has finitely
+many generating sections, since it extends as a coherent sheaf
+to the affine local scheme \cite[II, \S5]{Hartshorne}. Linear
+combinations of the generators vanish in fibre codimension equal
+to its rank. A bundle of rank greater than \(b\) therefore has a
+nowhere zero section. We can impose finitely many such avoidance
+conditions by taking the union of the bad sets. For instance, to
+choose a line independent of each of several given lines, apply
+the lemma in the quotients by these lines when their ranks exceed
+\(b\).
+
+\begin{lemma}[Integral translates]\label{translate}
+Let \(H\) be split semisimple simply connected over \(S\), let
+\(z\) be a standard vertex and let \(Z\) be a closed subset of
+its flag variety over \(Y\) of fibre codimension at least \(h>b\).
+There exists \(g\in H(S)\) such that \(gz\) avoids \(Z\) on \(Y\).
+\end{lemma}
+\begin{proof}
+Parametrize the two unipotent factors of the big cell by ordered
+root elements. For the torus factors use the simple coroots,
+written as \(w_i(v)w_i(-1)\) with
+\[
+          w_i(v)=x_i(v)x_{-i}(-v^{-1})x_i(v).
+\]
+Replacing each inverse by an independent variable gives a morphism
+from affine space to \(H\). On the graph of the inverses its
+restriction parametrizes the big cell, since the simple coroots
+form a basis. The differential is thus surjective there in every
+geometric fibre. Take the product in \(H\) of \(h\) independent
+copies of this morphism. It is smooth wherever at least one
+factor is smooth, by translation. The remaining locus has fibre
+codimension at least \(h\).
+
+The orbit map to the vertex variety is smooth with parabolic
+stabilizer. On the smooth locus of the composite the inverse image
+of \(Z\) has fibre codimension at least \(h\), and the complementary
+locus has the same bound. Apply \lem{avoid} to the inverse image
+on the whole parameter space. Its chosen scalars belong to \(S\),
+so the resulting translate is defined over \(S\).
+\end{proof}
+
+
+\subsection{Linear flags}
+Two states over \(Y\) are called connected if one can pass between
+them by finitely many moves over \(Y\). When working in a residue,
+we keep the marks defining that residue fixed.
+
+\begin{lemma}\label{linear}
+Let \(E\) be a vector bundle of rank \(r+1\) on \(Y\), with \(r\geq b\).
+In its type \(A_r\) flag variety there are states with any prescribed
+block of \(b\) consecutive unmarked positions. Any two states can
+be joined in at most \(L_b(r)\) moves, where
+\[
+   L_b(b)=0,\qquad L_b(r)=7^{r-b-1}\quad(r\geq b+1).
+\]
+\end{lemma}
+\begin{proof}
+Choose lines from the lower end and hyperplanes from the upper end
+until the intervening quotient has rank \(b+1\). All these choices
+exist by \lem{avoid}. If \(r=b\) there is no mark. If \(r=b+1\)
+there is just a line or just a hyperplane and one move suffices.
+
+Write \(N=r+1\geq b+3\). Every state contains a line or a hyperplane
+since its missing dimensions are consecutive. The states containing
+a fixed line are connected by induction in the quotient, and those
+containing a fixed hyperplane by induction in that hyperplane.
+When the line lies in the hyperplane these families meet, by
+existence in the intervening bundle of rank \(N-2\geq b+1\).
+
+In the incidence graph of lines and hyperplanes, any two lines
+can be joined through at most five vertices. Choose a third line
+independent everywhere of each by \lem{avoid}. Each pair involving
+the third spans a subbundle of rank two. Its annihilator has rank
+\(N-2>b\) and hence has a nowhere zero section, giving a hyperplane
+containing the pair. Since every hyperplane contains a line, allowing
+hyperplanes at the two ends adds at most two vertices. Choose a state
+in each consecutive intersection of families and join within each
+family. This costs at most \(7L_b(r-1)=L_b(r)\) moves.
+\end{proof}
+
+\subsection{Orthogonal flags}
+In type \(D_r\), \(r\geq4\), a spin vertex specifies a maximal
+totally singular subbundle \(M\) of rank \(r\) in a nonsingular
+quadratic bundle of rank \(2r\). We distinguish the two families
+of maximal subspaces. Opposite spin vertices specify complementary
+subbundles. Two maximal subbundles meeting in a common hyperplane
+with perfect polar pairing of the remaining lines give incident
+vertices of the two different spin types. In a hyperbolic basis
+the incident pair has the form
+\[
+  \langle e_1,\ldots,e_r\rangle,\qquad
+  \langle e_1,\ldots,e_{r-1},f_r\rangle .
+\]
+The residue of one spin vertex has type \(A_{r-1}\), and that of
+the incident pair has type \(A_{r-2}\). Fixing a singular line \(a\)
+gives type \(D_{r-1}\) on \(a^\perp/a\). These descriptions follow
+in the split model from the flags of totally singular subspaces
+and descend in adapted frames \cite[Exp.~XXIII, XXVI]{SGA}.
+The central covering by the spin group preserves the flag schemes.
+We use the quadratic form for singularity and its polar form for
+orthogonality, also in characteristic two. In rank three we use
+\(D_3=A_3\), with the two spin types at the ends.
+
+\begin{lemma}\label{orth}
+In a possibly twisted \(D_r\) residue on \(Y\), any prescribed state
+refining a spin vertex can be joined to any prescribed state refining
+an opposite spin vertex. In the restriction of the standard split
+model over \(S\), any state refining a spin vertex can be joined to
+an extendible state. In the latter assertion any fixed outside marks
+are part of the integral model. Both bounds are
+\[
+    D_b(3)=L_b(3),\qquad D_b(r)=3L_b(r-1)+D_b(r-1)\quad(r\geq4).
+\]
+\end{lemma}
+\begin{proof}
+For \(r=3\) apply \lem{linear}, using a constant target state in
+the second assertion. Suppose \(r\geq4\) and let \(M\) denote the
+initial maximal subbundle. In the first assertion choose a line
+\(a\) in the specified complement \(N\) by \lem{avoid}. In the
+second, choose an integral translate \(a\) of a standard singular
+line which lies outside \(M\) everywhere on \(Y\). Indeed the lines
+in \(M\) have dimension \(r-1\) in a smooth quadric of dimension
+\(2r-2\), so the codimension is \(r-1\geq3>b\). Apply
+\lem{translate} to the split spin group.
+
+In both cases \(M=M^\perp\), so the pairing \(M\to a^\vee\) is
+surjective. Set
+\[
+     H=\ker(M\longrightarrow a^\vee),\qquad M'=H\oplus a.
+\]
+This is a maximal totally singular subbundle since \(a\) is
+singular and avoids \(M\) fibrewise. It is incident with \(M\).
+Refine the pair \(M,M'\) to a state using \lem{linear} in type
+\(A_{r-2}\), and join to it inside \(M\). Inside \(M'\) join to
+a state also marking \(a\), which exists by the same lemma in the
+residue of \(a,M'\). The two connections cost at most \(2L_b(r-1)\).
+Here \(r-2\geq b\), including the borderline case \(r=4,b=2\).
+
+Keep \(a\) fixed and pass to \(a^\perp/a\). In the first case
+\(M'/a\) and \(N/a\) are complementary, since \(M'\cap N=a\).
+Join by induction to a refinement of \(N/a\) and then connect
+inside \(N\) to the specified target, at cost at most another
+\(L_b(r-1)\) after the induction. In the second case the integral
+translate identifies the orthogonal quotient with a split model
+over \(S\). Induction ends at an extendible state with \(a\) fixed.
+In the twisted case the identifications with the quotient are
+legitimate because the derived Levi at \(a\) acts on \(a^\perp/a\)
+by the vector representation, and the maps \(M'\mapsto M'/a\)
+are equivariant. Trivializing the torus quotient on \(Y\) therefore
+gives precisely the residues used in the induction.
+\end{proof}
+
+
+\section{Connecting exceptional flags}\label{exceptional}
+
+A connection inside a single apartment over a field would leave
+a descent problem on \(Y\). We construct the intermediate flags
+from the stabilizer of a pair of vertices and, in one case, a
+single extra choice in its Levi. The construction uses a plane
+section of the Weyl fan. Its sectors have linear residues, while
+a crossing from one sector to the next can involve a smaller
+exceptional group.
+
+\subsection{Flags fixed by a common stabilizer}
+Write \(\lambda_i\) for the fundamental coweights, using positive
+multiples to obtain cocharacters when necessary. In the standard
+apartment let \(P(v)\) be generated by the torus and the root groups
+with \(\alpha(v)\geq0\). For rational \(s,t\geq0\) we have
+\begin{equation}\label{stab}
+              P(v)\cap P(w)\ \subseteq\ P(sv+tw).
+\end{equation}
+This is a scheme-theoretic inclusion. In a faithful closed linear
+representation of the split group, use the weight decomposition
+for the split torus. Conjugation by \(v(z)\) has a limit as \(z\)
+tends to zero precisely when the block from weight \(\eta\) to
+weight \(\xi\) vanishes for \((\xi-\eta)(v)<0\). Indeed we clear
+a common denominator, and the determinant stays unchanged.
+Closedness of the embedding gives the same test in the group over
+any coefficient ring. The two vanishing conditions imply the one
+for \(sv+tw\). On intersecting also with \(P(-v)\) the blocks
+preserve the \(v\)-weights, so that \(s\) can have either sign.
+
+For the pairs below the first parabolic contains the positive
+Borel and the second contains the negative Borel. The diagonal
+orbit map from the split group to the product of the two vertex
+varieties has surjective differential at the standard pair, since
+the two parabolic Lie algebras sum to the whole Lie algebra.
+Smoothness of source and target over the base gives smoothness of
+this map there, and translation gives it everywhere. The map is
+therefore an fppf cover of its open image. The pair has stabilizer
+the intersection of the parabolics. A pair in this image admits
+joint frames fppf locally, and any standard flag fixed by that
+intersection descends independently of the frames. This argument
+also applies after twisting.
+
+\subsection{Two arcs}
+Take \(j\) at an end of the horizontal chain and consider
+\[
+        (a,d)\longmapsto a\lambda_0-d\lambda_j .
+\]
+The roots vanishing on the whole plane form the subsystem obtained
+by omitting \(0,j\), a single \(A_{n-2}\). The plane is the
+intersection of their reflection hyperplanes. The remaining root
+hyperplanes cut it in lines through the origin. Each open sector
+is a two-dimensional face of the Weyl fan, since its zero roots
+are exactly the common subsystem. A boundary ray acquires one
+further independent zero root and hence gives a vertex
+\cite{Humphreys}. The two boundary vertices mark the sector flag.
+At an interior ray the adjacent sector flags give opposite vertices
+in its residue. Indeed on roots zero along the ray the two
+transverse directions have opposite signs, with precisely the
+common subsystem still zero.
+
+\paragraph{The open orbit.}
+For \(E_6\) take \(j=5\), and for \(E_7,E_8\) take \(j=1\).
+Follow the quadrant \(a,d\geq0\) from \(\lambda_0\) to
+\(-\lambda_j\). The last vertex has type \(1\), by the opposition
+involution (the horizontal reversal in \(E_6\) and the identity
+in \(E_7,E_8\)). For a pair in the open orbit of these endpoints,
+\eqref{stab} supplies every ray and sector flag on the arc,
+including their incidences.
+
+\paragraph{The half turn.}
+For an opposite pair of type \(0\) follow \(d\geq0\) from
+\(\lambda_0\) to \(-\lambda_0\), now with \(j=1\) in all three
+types. Its common stabilizer is a Levi \(L\) of derived type
+\(A_{n-1}\). We need one further reduction, to
+\(L\cap P(-\lambda_1)\). On the roots of \(L\) this is an endpoint
+parabolic. Trivialize the torus quotient and choose the corresponding
+line or hyperplane in rank \(n\) by \lem{avoid}. The new stabilizer
+lies in \(P(\lambda_0)\cap P(-\lambda_0)\cap P(-\lambda_1)\).
+The signed form of \eqref{stab} now supplies all intermediate
+flags, even if the Levi torsor is twisted.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(336,140)
+\linethickness{0.55pt}
+\put(18,17){\line(1,0){300}}
+\put(168,17){\line(-2,1){112}}
+\put(168,17){\line(-2,3){64}}
+\put(168,17){\line(0,1){109}}
+\put(168,17){\line(2,3){64}}
+\put(168,17){\line(2,1){112}}
+\put(168,17){\circle*{2.6}}
+\put(18,6){\makebox(0,0){\(\scriptstyle(1,0)\)}}
+\put(56,83){\makebox(0,0){\(\scriptstyle(1,1)\)}}
+\put(104,123){\makebox(0,0){\(\scriptstyle(2,3)\)}}
+\put(168,136){\makebox(0,0){\(\scriptstyle(1,2)\)}}
+\put(232,123){\makebox(0,0){\(\scriptstyle(1,3)\)}}
+\put(280,83){\makebox(0,0){\(\scriptstyle(0,1)\)}}
+\put(318,6){\makebox(0,0){\(\scriptstyle(-1,0)\)}}
+\put(28,28){\makebox(0,0){\(\mathbf{0}\)}}
+\put(66,56){\makebox(0,0){\(\mathbf{7}\)}}
+\put(100,98){\makebox(0,0){\(\mathbf{0}\)}}
+\put(157,110){\makebox(0,0){\(\mathbf{1}\)}}
+\put(236,98){\makebox(0,0){\(\mathbf{2}\)}}
+\put(270,56){\makebox(0,0){\(\mathbf{1}\)}}
+\put(308,28){\makebox(0,0){\(\mathbf{0}\)}}
+\end{picture}
+\caption{The two arcs for \(E_8\), read from left to right. The pairs
+are \((a,d)\), plotted in the coordinates \((2d-4a,d)\), and the bold
+digits are vertex types. The open orbit arc stops at \((0,1)\).
+The half turn includes the final sector.}\label{fan}
+\end{figure}
+
+\subsection{Crossing a ray}
+Choose a state over each sector flag by \lem{linear} in type
+\(A_{n-2}\). To connect these states at an interior ray of type
+\(i\), keep the ray marked and examine the diagram with \(i\)
+deleted. Deleting either adjacent sector's additional mark must
+leave a connected \(A_{n-2}\). This gives the following list.
+
+\paragraph{A linear residue.}
+Deleting \(0\) leaves \(A_{n-1}\). Use \lem{linear} in this
+whole residue.
+
+\paragraph{An orthogonal residue.}
+Deleting \(1\), or \(5\) in \(E_6\), leaves \(D_{n-1}\).
+Only removal of a spin end gives the required path. The two
+additional marks are opposite spin vertices, so \lem{orth}
+applies in its first form.
+
+\paragraph{An exceptional residue.}
+Deleting \(n-1\) for \(n\geq7\) leaves \(E_{n-1}\). The only further
+deletion giving a path of the required length is \(0\). This is
+the problem of joining refinements of opposite type-\(0\) vertices
+one rank lower.
+
+\paragraph{An isolated node.}
+Deleting \(2\), or \(4\) in \(E_6\), leaves an \(A_{n-2}\) and an
+isolated \(A_1\). The two additional marks are at that isolated
+node. We cannot simply prescribe a new line there by the rank
+estimate. Instead, in the product of the two flag schemes choose
+the \emph{same} state of the large factor on both sides. Choose
+its free block to start at the point of attachment to the deleted
+node and continue along the path. By \lem{linear} the two
+adjustments cost at most \(2L_b(n-2)\). Now forget the ray mark
+and the isolated mark. These two nodes together with the free
+block form a path of \(b+2\) nodes, and the two adjusted states
+agree outside it. Use \lem{linear} inside this larger path at
+cost at most \(L_b(b+2)\). During this last connection the ray
+mark itself is allowed to change.
+
+For completeness, deleting a trivalent node leaves three components,
+and separating two components of size at least two cannot be undone
+by one more deletion. For \(n\geq7\) deleting \(n-2\) isolates the
+far endpoint but leaves a branched component. Removing the endpoint
+would still leave a branch. This proves that the list is exhaustive.
+
+\begin{lemma}\label{opposite}
+In any \(E_n\) residue over \(Y\) with an opposite pair of vertices
+of type \(0\), an arbitrary state refining the first can be joined
+to an arbitrary state refining the second.
+\end{lemma}
+\begin{proof}
+Use the half turn. Connect the prescribed states to the first and
+last sector refinements inside the two \(A_{n-1}\) residues. Cross
+the interior rays by the preceding list. For \(E_6\) the exceptional
+case does not occur. For \(E_7\) and then \(E_8\) use induction in
+the smaller exceptional residue, which only requires the opposite
+pair over \(Y\). In particular no extension of the smaller torsor
+to \(S\) is required.
+\end{proof}
+
+
+\subsection{Choosing an integral endpoint}
+\begin{proof}[Proof of \prop{local}]
+First move the unmarked block to \(\{1,\ldots,b\}\). For \(b=1\)
+follow edges of the diagram. For \(b=2\) use successive edges
+sharing a node. Each union gives a path on \(b+1\) nodes, and
+\lem{avoid} supplies the new endpoint in rank \(b+2\). The state
+now retains a vertex \(p\) of type \(0\).
+
+Take \(j\) as for the open orbit arc. We claim that an \(S\)-translate
+of the vertex \(P(-\lambda_j)\) lies in open position with \(p\)
+everywhere on \(Y\). To bound the bad locus in a geometric fibre,
+take \(p\) to the standard vertex. In the flag variety of the
+second vertex the positive Borel has its open cell at
+\(P(-\lambda_j)\). The cells of codimension \(k\) have representatives
+\(wP(-\lambda_j)\) indexed by minimal coset representatives of length
+\(k\) modulo \(W_{\Delta\dd\{j\}}\). Here \(W_I\) denotes the Weyl
+subgroup on \(I\). Every word of length at most two belongs to
+\[
+             W_{\Delta\dd\{0\}}\,W_{\Delta\dd\{j\}}.
+\]
+The only two letters potentially in the wrong order are \(s_0s_j\),
+and they commute. The right factor fixes the second vertex,
+while the left factor has representatives in \(P(\lambda_0)\).
+As the latter contains the positive Borel, all these cells lie
+in the required orbit. Its complement has codimension at least
+three. This proves the claim by \lem{translate}.
+
+Apply the open orbit arc to \(p\) and this integral endpoint.
+Join to the first sector inside \(p\) by \lem{linear} and cross
+the interior rays, using \lem{opposite} for the smaller exceptional
+residues. The last vertex has type \(1\), with residue \(D_{n-1}\).
+The last sector gives a spin mark there, since its residue is
+\(A_{n-2}\). The endpoint was chosen by a translate over \(S\),
+so its residue has the standard split model over \(S\).
+The second assertion of \lem{orth} gives the desired extendible
+state.
+\end{proof}
+
+\subsection{Bounds on the number of moves}\label{counts}
+For a positive root with coefficients \(u_i\) the wall equation
+is \(au_0=du_j\). Starting at \((1,0)\), the distinct strictly
+positive values of \(a/d\) in decreasing order are \(1,1/2\)
+for \(E_6,E_7\) and \(1,2/3,1/2,1/3\) for \(E_8\).
+Next comes \((0,1)\), followed for a half turn by \((-1,0)\).
+The table gives the successive ray types and the crossings
+at the interior rays. The letter \(I\) denotes the isolated node case.
+\begin{center}
+\begin{tabular}{@{}lll l@{}}
+\toprule
+Group & Arc & Ray types & Interior crossings \\
+\midrule
+\(E_6\)& Half turn & \(0\,5\,4\,5\,0\) & \(D_5,I,D_5\)\\
+       & Open orbit & \(0\,1\,2\,1\) & \(D_5,I\)\\
+\(E_7\)& Half turn & \(0\,6\,0\,1\,0\) & \(E_6,A_6,D_6\)\\
+       & Open orbit & \(0\,6\,0\,1\) & \(E_6,A_6\)\\
+\(E_8\)& Half turn & \(0\,7\,0\,1\,2\,1\,0\) & \(E_7,A_7,D_7,I,D_7\)\\
+       & Open orbit & \(0\,7\,0\,1\,2\,1\) & \(E_7,A_7,D_7,I\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance the first crossing in Figure~\ref{fan} has type \(7\).
+It leaves an \(E_7\) with two opposite vertices of type \(0\),
+accounting for the use of the \(E_7\) half turn inside the
+\(E_8\) open orbit arc.
+
+Here is one way to reproduce the table. Starting with the simple
+roots, close under replacing \(u_i\) by
+\(\sum_{k\sim i}u_k-u_i\), using adjacency in the diagram. This
+gives \(36,63,120\) positive roots respectively. Every nonsimple
+positive root can be lowered by a simple reflection. In simple
+pairing coordinates for a coweight, negate a negative entry and
+add its old value to its neighbours until dominant. The position
+of the sole positive entry on a ray is its type. The preceding
+existence proof needs only the diagram deletions, independently
+of these enumerations.
+
+For fixed \(b\), charge a crossing \(A_r,D_r,I\) respectively
+\[
+      L_b(r),\qquad D_b(r),\qquad 2L_b(n-2)+L_b(b+2).
+\]
+Let \(O_b(n)\) be the sum of the crossing costs in the half turn
+plus \(2L_b(n-1)\) for its ends, charging \(E_m\) by \(O_b(m)\)
+recursively. For the open orbit take its crossing costs plus
+\(L_b(n-1)+D_b(n-1)\). Initial transport takes at most \(n-b-1\)
+moves, as seen by following the horizontal chain, with one
+additional step onto the chain when starting on the short arm.
+This gives the following upper bounds per point in \prop{local}.
+\begin{center}
+\begin{tabular}{@{}crr@{}}
+\toprule
+Group & Height two & Height three\\
+\midrule
+\(E_6\)& \(802\)& \(123\)\\
+\(E_7\)& \(7\,152\)& \(1\,031\)\\
+\(E_8\)& \(64\,791\)& \(9\,272\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+These bounds count moves. They give no uniform control over
+the precision needed below or the number of points at the start
+of either stage.
+
+
+\section{Realizing the moves over the original ring}\label{approx}
+
+For one move we could approximate a section of a fixed bundle.
+In a sequence, even its second bundle depends on which first line
+was chosen. A solution of the second linear system must survive
+a perturbation of the system itself. We first give equations in the
+fixed ambient coordinates of Section~\ref{flags}.
+
+\begin{lemma}\label{equations}
+Let \(J=\Delta\dd D\) be the retained marks of a move inserting
+\(j\). There is a map from \(V_j\) to a finite free module, with
+coefficients multihomogeneous in the retained vectors, whose
+kernel on tuples of line generators representing a flag is \(W_j\).
+On such tuples it has constant rank
+\(\rho=\rk V_j-(c+1)\), with its \(\rho\)-minors generating the
+unit ideal locally.
+\end{lemma}
+\begin{proof}
+Let \(F\) be the retained flag scheme, a closed subscheme of
+\(P=\prod_{k\in J}\PP(V_k)\) by \lem{embedding}. Let
+\(\mathcal L\) be the tensor product of the hyperplane bundles on
+\(P\), which is relatively very ample. The annihilator
+\(W_j^\perp\subset V_j^\vee|_F\) is a subbundle. For \(m\) large,
+\(W_j^\perp\otimes\mathcal L^m|_F\) is generated by finitely many
+global sections since the base is Noetherian affine. These rows,
+viewed in \(V_j^\vee\otimes\mathcal L^m|_F\), lift to \(P\) by
+Serre vanishing for
+\(\mathcal I_F\otimes V_j^\vee\otimes\mathcal L^m\)
+\cite[II, \S5 and III, \S5]{Hartshorne}. In local bases the lifts
+are multihomogeneous polynomials of degree \(m\) in each vector.
+Evaluation on any global vectors gives the asserted map on \(X\).
+Where the vectors generate a flag, the rows generate the
+annihilator, so the map is locally split onto an image of the
+stated rank. Rescaling any retained vector by a unit multiplies
+the rows by a unit and preserves the kernel.
+\end{proof}
+
+\subsection{Precision for a changing kernel}
+Even a single row can cost precision. In a regular local ring
+with maximal ideal \(\mm=(x,y,z)\) generated by a regular system
+of parameters, consider
+\[
+ M=(x,y,z,0,0),\qquad M'=(x,y,z,y^N,0),\qquad v=e_4,\qquad N\geq1 .
+\]
+For \(v'\equiv v\bmod\mm^N\), one has
+\(M'v'\equiv y^N\bmod\mm^{N+1}\), nonzero in degree \(N\).
+On the other hand \(v-y^{N-1}e_2\) belongs to \(\ker M'\).
+The loss of one power here is exact.
+
+With several rows the column space may also change. Clearing a
+minor of \(M\) solves a multiple of an error lying in its rational
+column space. The next lemma first controls the part of the error
+outside that space.
+
+\begin{lemma}[Linear approximation]\label{loss}
+Let \((T,\mm)\) be a complete Noetherian local domain and let
+\(M:E\to F\) be a map of finite free \(T\)-modules of fraction-field
+rank \(\rho\). Suppose \(I_\rho(M)\supseteq\mm^h\) for some \(h\).
+There is an integer \(H\geq0\) depending only on \(M\) such that
+whenever
+\[
+ N>H,\qquad M'\equiv M\pmod{\mm^N},\qquad
+ \rk_{\Frac T}M'=\rho,
+\]
+every \(v\in\ker M\) admits a \(v'\in\ker M'\) with
+\(v'-v\in\mm^{N-H}E\).
+\end{lemma}
+
+\begin{proof}
+Rank zero is immediate. Define \(C=C(M):F\to F_1\) by the list of
+all \((\rho+1)\)-minors formed with \(\rho\) columns of \(M\) and
+a last column \(u\in F\). This is linear in \(u\), with \(F_1\)
+free, possibly zero. Let \(B=\ker C\), the intersection of \(F\)
+with the fraction-field column space of \(M\). We claim that
+\begin{equation}\label{saturation}
+                      \mm^h B\ \subseteq\ \im M .
+\end{equation}
+For a nonzero \(\rho\)-minor \(\delta\), solve for \(\delta u\)
+with \(u\in B\) by using the adjugate on the selected rows and
+columns. The chosen columns span the rational column space, and
+projection to those rows is injective on it. Thus all remaining
+rows agree over the fraction field and hence over \(T\).
+Using all minors gives \eqref{saturation}.
+
+By Artin--Rees \cite{Matsumura}, choose constants \(a,k\) for
+\(\im C\subseteq F_1\) and \(B\subseteq F\), respectively, so that
+\[
+ \im C\cap\mm^s F_1\subseteq\mm^{s-a}\im C,\qquad
+ B\cap\mm^s F\subseteq\mm^{s-k}B
+\]
+for \(s\geq a\) and \(s\geq k\), respectively. Put
+\(H=\max\{a,k+h\}\). Suppose the current error
+\(u=M'v_{\rm cur}\) lies in \(\mm^s F\) for \(s\geq N\).
+Since \(C(M')u=0\) by the rank hypothesis and \(C(M')\equiv C\)
+modulo \(\mm^N\), we have \(Cu\in\mm^{s+N}F_1\).
+The first inclusion gives \(t\in\mm^{s+N-a}F\) with \(Ct=Cu\).
+Thus
+\[
+ u-t\in B\cap\mm^s F
+       \subseteq\mm^{s-k} B
+       \subseteq\mm^{s-k-h}\im M .
+\]
+Choose \(w\in\mm^{s-k-h}E\) with \(Mw=u-t\).
+Replacing \(v_{\rm cur}\) by \(v_{\rm cur}-w\) leaves error
+\begin{equation}\label{correction}
+           u-M'w=t+(M-M')w\in\mm^{s+N-H}F .
+\end{equation}
+Starting at \(v\), the first error lies in \(\mm^NF\). The order
+increases by at least \(N-H>0\) at each correction. Completeness
+gives the desired limit and the sum of the corrections belongs to
+\(\mm^{N-H}E\). Both Artin--Rees constants were chosen for the
+original matrix.
+\end{proof}
+
+\subsection{Matching a finite sequence}
+\begin{proof}[Proof of \prop{global}]
+Let \(\pp\subset A\) correspond to \(x\), put
+\(T=\widehat{A_\pp}\) and write \(\mm=\pp T\). Fix the sequence
+of length \(\ell\) on the puncture of \(\Spec T\). Start it with
+the given primitive vectors of \(q\) base changed to \(T\).
+They generate the marked lines on the puncture. At each step
+retain the unchanged vectors and choose a generator for the new
+line on the puncture, possible since its Picard group is zero.
+Extend the vector over \(T\) by normality. Call these the model
+vectors. The last ones are unimodular over \(T\), since a generator
+of an extending line differs by a unit on the puncture and both
+the unit and its inverse extend.
+
+\paragraph{Choosing the orders.}
+At step \(i\), evaluate \lem{equations} on the retained model
+vectors to obtain \(M_i\) over \(T\). The rank is the prescribed
+\(\rho_i\) throughout the puncture. Thus the ideal of its
+\(\rho_i\)-minors contains a power of \(\mm\). Take \(H_i\)
+from \lem{loss} for this fixed \(M_i\), and choose the orders
+backwards by
+\[
+             N_\ell=1,\qquad
+             N_{i-1}=N_i+H_i\quad (i=\ell,\ldots,1).
+\]
+After step \(i\) we require that each global vector, multiplied
+by an individual comparison unit of \(T\), agree with its model
+vector modulo \(\mm^{N_i}\). Initially there is exact agreement.
+
+\paragraph{Lifting one choice.}
+Substitution of the retained global vectors with their comparison
+units gives a matrix \(M'_i\) congruent to \(M_i\) modulo
+\(\mm^{N_{i-1}}\). Its fraction-field rank is \(\rho_i\) because
+the retained rational flag is an actual flag over \(\Frac T\).
+Apply \lem{loss} with \(N=N_{i-1}>H_i\). The new model vector
+has a match modulo \(\mm^{N_i}\) in \(\ker M'_i\).
+
+Use the \emph{unscaled} global vectors in \lem{equations} and
+denote the kernel over \(A\) by \(F_i\). It is finite, and
+\(F_i\otimes_A T=\ker M'_i\) by flatness of localization and
+completion and the multihomogeneity of the rows. In particular
+\[
+ (F_i)_\pp/\pp^{N_i}(F_i)_\pp
+      \ \simeq\ (F_i\otimes_A T)/\mm^{N_i}(F_i\otimes_A T).
+\]
+Choose a representative of the match in \((F_i)_\pp\) and
+clear a denominator \(s\notin\pp\), obtaining \(v\in F_i\).
+The comparison unit for \(v\) is \(s^{-1}\) in \(T\). This step
+also works at a nonclosed point, where \(A\to\kappa(x)\) need
+not be onto.
+
+\paragraph{Preserving the other points.}
+Let \(U\) be the intersection of the original and current extension
+loci with \(X\dd V(\pp)\). On \(U\), \(F_i\) is the subbundle
+of rank \(c+1\) in \lem{embedding}. Choose global generators
+\(w_1,\ldots,w_m\) of \(\pp^{N_i}F_i\). They still generate
+that bundle on \(U\). Use the new vector
+\[
+                  v+\lambda_1w_1+\cdots+\lambda_m w_m .
+\]
+Its zero locus over \(U\) in the parameter space has fibre
+codimension \(c+1\) because the linear part is surjective.
+By \lem{avoid} take the \(\lambda_j\) in \(\Lambda\) so the vector
+is nonzero at every point of \(U\) of height at most \(c\).
+The adjustment preserves the required precision at \(x\), also
+after multiplication by \(s^{-1}\).
+
+The new line is incident with the retained flag on these points
+by \lem{embedding}. This includes the generic point and every
+height-one point, so the step gives a rational move and the new
+vector is primitive. The only point of \(V(\pp)\) of height at
+most \(c\) is \(x\). Thus by induction every originally good point
+in these heights stays good. Finally \(N_\ell=1\) ensures that
+all the last vectors are nonzero modulo \(\mm\), hence nonzero in
+the fibre at \(x\). Apply \lem{primitive} to finish the proof.
+\end{proof}
+
+
+\section{What a single move can achieve}\label{examples}
+
+The conclusion of \thm{main} concerns the torsor. For a specified
+rational flag there is a sharper question. Which points can be
+removed from its bad locus in just one move?
+
+\subsection{An exact criterion}
+With the hypotheses of \thm{affine}, let \(q\) be a rational state
+with block \(B\) of size \(b=c-1\) extending in heights less than
+\(c\). For a marked node \(i\) let \(I_i\) be the image of
+evaluation on \(v_i\) from \(V_i^\vee\) to \(A\). For a point \(x\)
+of height \(c\) put
+\[
+       J_x=\{i\in\Delta\dd B\mid I_i\subseteq\pp_x\}.
+\]
+\begin{proposition}\label{single}
+Fix a path \(D\supset B\) on \(c\) nodes. A single move through
+\(D\) can produce a flag extending at \(x\) while preserving every
+previously good point of height at most \(c\) if and only if
+\(J_x\subseteq D\dd B\). The same criterion, imposed at each point,
+works for simultaneous extension at any set of height-\(c\) points
+with this fixed \(D\).
+\end{proposition}
+\begin{proof}
+Every move through \(D\) keeps the projection outside \(D\).
+By \lem{primitive}, that projection extends at \(x\) precisely
+under the stated inclusion. On its extension locus take either
+endpoint for the new mark. The kernel module of \lem{equations}
+restricts there to a rank \(c+1\) bundle. Linear combinations of
+a finite set of global generators of this module and \lem{avoid}
+give a section nonzero at every point of height at most \(c\)
+on the locus. This realizes the move simultaneously.
+\end{proof}
+
+Thus at a bad point there must be just one bad mark for a single
+move to work, and adjoining it to the free block must give a path.
+
+\subsection{A ramified example with an exact minimum}
+Consider the local ring and its parameter open
+\[
+ R=\left(\mathbb Z_{(2)}[x,y,z,u]/(2-xy-zu)\right)_{(x,y,z,u)},
+ \qquad t=u,\qquad A=R[1/u].
+\]
+In the ambient regular local ring the relation has linear initial
+term \(2\). Thus \(R\) is regular of dimension four with parameters
+\(x,y,z,u\), and \(2\in\mm_R^2\). The relation is primitive and
+irreducible as a linear polynomial in \(x\) over
+\(\mathbb Z_{(2)}[y,z,u]\), so the quotient has characteristic zero.
+The prime \(\mathfrak q=(x,y,z)A\) has height three and residue
+field \(\FF_2(u)\). Indeed the quotient before inversion is
+\(\FF_2[u]_{(u)}\), and \(x,y,z\) form part of the regular system
+of parameters. Set \(U=\Spec A\dd\{\mathfrak q\}\).
+
+In the trivial \(G\)-torsor fix the standard vertex of type \(0\).
+Its horizontal residue is the flag variety of a trivial bundle of
+rank \(n\) with basis \(e_1,\ldots,e_n\). Use the dual model if
+necessary so position \(k\) records dimension \(k\). On \(U\) take
+\[
+ \mathcal K=\ker\!\left(\OO_U^3
+      \xrightarrow{\ (x,y,z)\ }\OO_U\right),\qquad
+ F_k=\mathcal K\oplus\langle e_4,\ldots,e_{k+1}\rangle
+             \quad(3\leq k\leq n-1).
+\]
+Here \(\mathcal K\) is in the first three coordinates. The missing
+positions are \(1,2\).
+
+\begin{proposition}\label{minimum}
+Every displayed mark \(F_k\) fails to extend at \(\mathfrak q\).
+The minimum number of moves to reach a state extending there is
+\(n-3\), namely \(3,4,5\) in types \(E_6,E_7,E_8\), respectively.
+\end{proposition}
+\begin{proof}
+The three nonzero Pl\"ucker coordinates of \(F_k\) are
+\(\pm x,\pm y,\pm z\). Their ideal is proper of height three,
+so the Pl\"ucker vector is primitive and vanishes at
+\(\mathfrak q\). This also tests extension in the ambient
+exceptional vertex variety. Indeed the Grassmannian of the
+\(k\)-th mark in the fixed residue is the fibre over the standard
+\(0\)-vertex of the two-mark incidence variety. That variety is
+closed in the product of the two vertex varieties by
+\lem{embedding}. An extension of the \(k\)-vertex would therefore
+lie in the same Grassmannian by schematic density, contradicting
+the Pl\"ucker calculation.
+
+Every original defective mark must be dropped at least once,
+even if intermediate defects elsewhere are allowed. A move drops
+at most one, giving the lower bound \(n-3\). For \(k=3,\ldots,n-1\), in order,
+the free positions just before the step are \(k-2,k-1\).
+Use the triple \(k-2,k-1,k\), drop \(k\) and insert at \(k-2\)
+the constant space
+\[
+                         \langle e_4,\ldots,e_{k+1}\rangle .
+\]
+It contains the earlier constant spaces and lies in every
+retained larger \(F_l\). At the end all marks are constant.
+This attains the lower bound while preserving \(U\).
+\end{proof}
+
+Over \(A_{\mathfrak q}\) the kernel of the same row is reflexive,
+being a second syzygy of the residue field and free off the closed
+point. The Koszul resolution presents it by three generators and
+one relation with entries in the maximal ideal. It has rank two
+and is not free. None of the moves in \prop{minimum} requires a
+basis of this module.
+
+\subsection{The next height}
+On an open of dimension four a further step would require a block
+of three nodes on a puncture of dimension three. The open orbit
+argument above guarantees only codimension at least three. In
+\(D_4\) the excluded locus of lines in a maximal singular subspace
+has codimension exactly three, and the common spin-pair residue
+\(A_2\) cannot contain a three-node block. Our argument ends at
+height three.
+
+\paragraph{Finite checks.}
+The companion program enumerates the roots and tests the simple
+lowering steps in \lem{embedding}. It computes the two arcs in
+each type, tests opposition in the residues and the short Weyl
+words, and evaluates the bounds in Section~\ref{counts}. It checks
+the orthogonal exchange for a fixed maximal subspace in the
+hyperbolic space \(\FF_2^8\), instances of the linear correction
+in finite quotient rings, and the flag inclusions in the explicit
+sequences of \prop{minimum}. The lower bound there follows from
+the Pl\"ucker calculation. The general geometric, approximation
+and cohomological arguments above are independent of these finite
+tests.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{0.38em plus 0.1em}
+\bibitem{Bass}
+H.~Bass, \emph{Algebraic \(K\)-Theory}, W.~A. Benjamin, New York, 1968.
+
+\bibitem{Survey}
+K.~\v Cesnavi\v cius, \emph{Problems about torsors over regular rings},
+with an appendix by Y.~Zhao, Acta Math. Vietnam. \textbf{47} (2022),
+no.~1, 39--107. \doi{10.1007/s40306-022-00477-y}.
+
+\bibitem{Divisor}
+K.~\v Cesnavi\v cius, \emph{Torsors on the complement of a smooth
+divisor}, Camb. J. Math. \textbf{12} (2024), no.~4, 903--936.
+\doi{10.4310/cjm.241128010204}.
+
+\bibitem{SGA}
+M.~Demazure and A.~Grothendieck (eds.), \emph{Sch\'emas en groupes
+III. Structure des sch\'emas en groupes r\'eductifs}, SGA~3, Lecture
+Notes in Math. \textbf{153}, Springer, Berlin, 1970.
+
+\bibitem{Fedorov}
+R.~Fedorov, \emph{On the purity conjecture of Nisnevich for torsors
+under reductive group schemes}, Ann. Sci. \'Ec. Norm. Sup\'er. (4)
+\textbf{57} (2024), no.~5, 1445--1471. \doi{10.24033/asens.2594}.
+
+\bibitem{GuoLiu}
+N.~Guo and F.~Liu, \emph{Grothendieck--Serre for constant reductive
+group schemes}, preprint (2023).
+\href{https://arxiv.org/abs/2301.12460}{arXiv:2301.12460}.
+
+\bibitem{Hartshorne}
+R.~Hartshorne, \emph{Algebraic Geometry}, Graduate Texts in Math.
+\textbf{52}, Springer, New York, 1977.
+
+\bibitem{Humphreys}
+J.~E. Humphreys, \emph{Reflection Groups and Coxeter Groups},
+Cambridge Studies in Advanced Mathematics \textbf{29}, Cambridge
+University Press, Cambridge, 1990.
+
+\bibitem{Jantzen}
+J.~C. Jantzen, \emph{Representations of Algebraic Groups}, 2nd ed.,
+Math. Surveys Monogr. \textbf{107}, Amer. Math. Soc., Providence, 2003.
+
+\bibitem{Liu}
+F.~Liu, \emph{The unramified Grothendieck--Serre conjecture},
+preprint (2026). \href{https://arxiv.org/abs/2609.20015}{arXiv:2609.20015}.
+
+\bibitem{Matsumura}
+H.~Matsumura, \emph{Commutative Ring Theory}, translated by M.~Reid,
+Cambridge Studies in Advanced Mathematics \textbf{8}, Cambridge
+University Press, Cambridge, 1986.
+
+\bibitem{Nis}
+Y.~A. Nisnevich, \emph{Rationally trivial principal homogeneous spaces,
+purity and arithmetic of reductive group schemes over extensions of
+two-dimensional regular local rings}, C. R. Acad. Sci. Paris
+S\'er. I Math. \textbf{309} (1989), no.~10, 651--655.
+
+\bibitem{Three}
+Q.~Peng and P.~Wu, \emph{The Nisnevich conjecture in types
+\(E_6,E_7\) and \(E_8\) on ramified regular local threefolds},
+preprint (2026). \doi{10.5281/zenodo.25732810}.
+\end{thebibliography}
+\end{document}

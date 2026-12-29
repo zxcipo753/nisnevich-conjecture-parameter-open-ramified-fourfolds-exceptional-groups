@@ -1,0 +1,40 @@
+{
+  "title": "The Nisnevich conjecture in types E6, E7 and E8 on ramified regular local fourfolds",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-29",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "Let R be a four-dimensional Noetherian regular local ring and G a split simply connected group of type E6, E7 or E8. We prove that every generically trivial G-torsor over R[1/f] is trivial for every nonzero nonunit f in R. In particular this proves the parameter case of the Nisnevich conjecture for these groups in arbitrary ramified mixed characteristic, without assuming excellence or Henselianity. We construct a partial flag by removing indeterminacies in heights two and three in succession. A plane section of the Weyl fan connects flags on punctured local schemes. An Artin–Rees estimate for varying kernels realizes these changes over the original ring. The resulting reduction to a root SL3 becomes trivial after extension to SL4 and cancellation in rank four. A ramified example gives exact minimum lengths of three, four and five moves for specified partial flags in the three types.",
+  "keywords": [
+    "Nisnevich conjecture",
+    "exceptional algebraic groups",
+    "regular local rings",
+    "ramified mixed characteristic",
+    "generically trivial torsors",
+    "partial flags"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/nisnevich-conjecture-parameter-open-ramified-fourfolds-exceptional-groups",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25732810",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}
